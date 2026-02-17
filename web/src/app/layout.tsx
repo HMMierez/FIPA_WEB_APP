@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { AppProvider } from "@/context/AppContext";
+import { ToastProvider } from "@/components/shared/toast";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "FIPA 2.0 - Plataforma Nacional",
+  description: "Plataforma Nacional de Afiliación y Gestión Pastoral",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <body
+        className={`${inter.variable} antialiased`}
+      >
+        <AppProvider>
+          <ToastProvider>
+            {children}
+          </ToastProvider>
+        </AppProvider>
+      </body>
+    </html>
+  );
+}
